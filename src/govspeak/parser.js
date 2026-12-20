@@ -1,7 +1,8 @@
 import { addAttributeToRule } from '../utils.js'
 
 /**
- * @import MarkdownIt from 'markdown-it'
+ * @import { StateBlock } from 'markdown-it'
+ * @import { RuleBlock } from '../utils.js'
  */
 
 /**
@@ -48,7 +49,7 @@ export function createGovspeakBlockParser(marker, tokenType, tokenAttrs = {}) {
    * A reusable parser for multi-line Govspeak blocks
    * e.g. `$E\n  content\n$E`
    *
-   * @type {MarkdownIt.ParserBlock.RuleBlock}
+   * @type {RuleBlock}
    */
   function parseMultiLine(state, startLine, endLine, silent) {
     const pos = state.bMarks[startLine] + state.tShift[startLine]
@@ -132,7 +133,7 @@ export function createGovspeakBlockParser(marker, tokenType, tokenAttrs = {}) {
   /**
    * Emit tokens for a multi-line Govspeak block
    *
-   * @param {MarkdownIt.StateBlock} state
+   * @param {StateBlock} state
    * @param {number} startLine - Line where the block starts
    * @param {number} closingLineIdx - Line where the block ends (inclusive)
    * @param {string} innerSrc - Inner content of the block
@@ -160,7 +161,7 @@ export function createGovspeakBlockParser(marker, tokenType, tokenAttrs = {}) {
   /**
    * Emit tokens for a single-line Govspeak block
    *
-   * @param {MarkdownIt.StateBlock} state
+   * @param {StateBlock} state
    * @param {number} startLine - Line where the block starts
    * @param {string} content - Content of the block
    * @returns {void}

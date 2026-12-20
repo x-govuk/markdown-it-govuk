@@ -2,6 +2,10 @@ import { brands } from './src/brands.js'
 import { getGovspeakOptions, configureGovspeak } from './src/govspeak/index.js'
 import { getDefaultRenderer, addClassesToRule } from './src/utils.js'
 
+/**
+ * @import { MarkdownIt } from 'markdown-it'
+ */
+
 const defaultOptions = {
   brand: 'govuk',
   headingsStartWith: 'l',
@@ -14,7 +18,7 @@ const defaultOptions = {
  * lists, section breaks and tables and updates references to local files in
  * links and images to friendly URLs
  *
- * @param {import('markdown-it')} md - markdown-it instance
+ * @param {MarkdownIt} md - markdown-it instance
  * @param {object} pluginOptions - Plugin options
  */
 export default function (md, pluginOptions = {}) {

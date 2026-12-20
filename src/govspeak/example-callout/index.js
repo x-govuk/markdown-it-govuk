@@ -1,7 +1,8 @@
 import { createGovspeakBlockParser } from '../parser.js'
 
 /**
- * @import MarkdownIt from 'markdown-it'
+ * @import { MarkdownIt } from 'markdown-it'
+ * @import { RuleBlock } from '../../utils.js'
  */
 
 const marker = '$E'
@@ -16,7 +17,7 @@ const { parseMultiLine, emitMultiLine, parseSingleLine } =
 /**
  * Parses a Govspeak example callout block
  *
- * @type {MarkdownIt.ParserBlock.RuleBlock}
+ * @type {RuleBlock}
  */
 function parseExampleCallout(state, startLine, endLine, silent) {
   const pos = state.bMarks[startLine] + state.tShift[startLine]

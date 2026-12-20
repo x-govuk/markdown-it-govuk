@@ -1,9 +1,8 @@
-import { escapeHtml } from 'markdown-it/lib/common/utils.mjs'
-
 import { createGovspeakBlockParser } from '../parser.js'
 
 /**
- * @import MarkdownIt from 'markdown-it'
+ * @import { MarkdownIt } from 'markdown-it'
+ * @import { RuleBlock } from '../../utils.js'
  */
 
 const marker = '%'
@@ -23,7 +22,7 @@ const { emitMultiLine, parseSingleLine } = createGovspeakBlockParser(
 /**
  * Govspeak-style warning callout parser
  *
- * @type {MarkdownIt.ParserBlock.RuleBlock}
+ * @type {RuleBlock}
  */
 function parseWarningCallout(state, startLine, _endLine, silent) {
   const pos = state.bMarks[startLine] + state.tShift[startLine]
@@ -46,7 +45,7 @@ function parseWarningCallout(state, startLine, _endLine, silent) {
     return true
   }
 
-  emitMultiLine(state, startLine, startLine, escapeHtml(content))
+  emitMultiLine(state, startLine, startLine, state.md.utils.escapeHtml(content))
 
   return true
 }

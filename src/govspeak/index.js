@@ -5,7 +5,7 @@ import { govspeakInformationCallout } from './information-callout/index.js'
 import { govspeakWarningCallout } from './warning-callout/index.js'
 
 /**
- * @import MarkdownIt from 'markdown-it'
+ * @import { MarkdownIt } from 'markdown-it'
  */
 
 /**

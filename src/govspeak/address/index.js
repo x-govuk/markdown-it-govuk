@@ -2,7 +2,8 @@ import { getDefaultRenderer } from '../../utils.js'
 import { createGovspeakBlockParser } from '../parser.js'
 
 /**
- * @import MarkdownIt from 'markdown-it'
+ * @import { MarkdownIt, RendererRule } from 'markdown-it'
+ * @import { RuleBlock } from '../../utils.js'
  */
 
 const marker = '$A'
@@ -19,7 +20,7 @@ const { parseMultiLine, emitMultiLine, parseSingleLine } =
  *
  * @param {MarkdownIt} md - MarkdownIt instance
  * @param {'open'|'close'} state - Whether rendering open or close tag
- * @returns {MarkdownIt.Renderer.RenderRule} - Render rule
+ * @returns {RendererRule} - Render rule
  */
 function getAddressRenderer(md, state) {
   const defaultRenderer = getDefaultRenderer(md, `${tokenType}_${state}`)
@@ -35,7 +36,10 @@ function getAddressRenderer(md, state) {
 
     // Restore original breaks option after rendering the closing tag
     if (token.type === `${tokenType}_close`) {
-      options.breaks = env[tokenType].options.breaks
+      const { breaks } = /** @type {{ options: { breaks: boolean } }} */ (
+        env[tokenType]
+      ).options
+      options.breaks = breaks
     }
 
     return defaultRenderer(tokens, idx, options, env, self)
@@ -45,7 +49,7 @@ function getAddressRenderer(md, state) {
 /**
  * Parse a Govspeak address block
  *
- * @type {MarkdownIt.ParserBlock.RuleBlock}
+ * @type {RuleBlock}
  */
 function parseAddress(state, startLine, endLine, silent) {
   const pos = state.bMarks[startLine] + state.tShift[startLine]

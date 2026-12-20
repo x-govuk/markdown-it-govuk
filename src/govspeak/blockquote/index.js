@@ -1,7 +1,7 @@
 import { addAttributeToRule } from '../../utils.js'
 
 /**
- * @import MarkdownIt from 'markdown-it'
+ * @import { MarkdownIt, RendererRule } from 'markdown-it'
  */
 
 const tokenType = 'blockquote'
@@ -12,7 +12,7 @@ const tokenAttrs = {
 /**
  * Get blockquote renderer
  *
- * @returns {MarkdownIt.Renderer.RenderRule} - Render rule
+ * @returns {RendererRule} - Render rule
  */
 function getBlockQuoteOpenRenderer() {
   return (tokens, idx, options, env, self) => {

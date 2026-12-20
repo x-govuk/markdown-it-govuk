@@ -1,11 +1,17 @@
 /**
- * @import MarkdownIt from 'markdown-it'
+ * @import { MarkdownIt, RendererRule, Token, StateBlock } from 'markdown-it'
+ */
+
+/**
+ * Block rule function, as passed to `md.block.ruler`
+ *
+ * @typedef {(state: StateBlock, startLine: number, endLine: number, silent: boolean) => boolean} RuleBlock
  */
 
 /**
  * Add attributes to a token
  *
- * @param {MarkdownIt.Token} token - Token to modify
+ * @param {Token} token - Token to modify
  * @param {{[key: string]: string}} tokenAttrs - Attributes to add
  */
 export function addAttributeToRule(token, tokenAttrs) {
@@ -50,7 +56,7 @@ export const addClassesToRule = (md, rule, classes) => {
  *
  * @param {MarkdownIt} md - markdown-it instance
  * @param {string} rule - Rule to modify
- * @returns {import('markdown-it/lib/renderer.mjs').RenderRule} - Renderer for the given rule
+ * @returns {RendererRule} - Renderer for the given rule
  */
 export const getDefaultRenderer = (md, rule) => {
   return (
